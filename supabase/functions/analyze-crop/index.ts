@@ -45,13 +45,13 @@ IMPORTANT RULES:
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.0-flash",
         messages: [
           { role: "system", content: systemPrompt },
           {
             role: "user",
             content: [
-              { type: "text", text: "Analyze this crop/plant image for diseases. Return ONLY a JSON array." },
+              { type: "text", text: "Analyze this crop/plant image for diseases. Return ONLY a valid JSON array. If you cannot analyze it or it's not a plant, return an empty array [] or a single 'Healthy' result with low confidence. NO CONVERSATION." },
               { type: "image_url", image_url: { url: imageBase64 } },
             ],
           },
@@ -78,13 +78,32 @@ IMPORTANT RULES:
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content || "[]";
 
-    // Extract JSON from response (handle markdown code blocks)
+    // Extract JSON from response (handle markdown code blocks and conversational fluff)
     let jsonStr = content.trim();
-    if (jsonStr.startsWith("```")) {
+    
+    // Robust JSON extraction
+    const jsonMatch = jsonStr.match(/\[[\s\S]*\]/);
+    if (jsonMatch) {
+      jsonStr = jsonMatch[0];
+    } else if (jsonStr.startsWith("```")) {
       jsonStr = jsonStr.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "");
     }
 
-    const results = JSON.parse(jsonStr);
+    let results;
+    try {
+      results = JSON.parse(jsonStr);
+    } catch (parseError) {
+      console.error("JSON parse error. Raw content:", content);
+      // Fallback: if it's not JSON, maybe the model just talked. 
+      // Return a friendly error instead of crashing the function.
+      return new Response(JSON.stringify({ 
+        error: "AI returned an invalid format. Please try again with a clearer image.",
+        raw: content.substring(0, 100)
+      }), {
+        status: 200, // Return 200 so the frontend can handle the error message gracefully
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     return new Response(JSON.stringify({ results }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
