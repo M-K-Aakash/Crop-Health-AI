@@ -14,9 +14,9 @@ const ResultsPanel = ({ results }: { results: AnalysisResult[] }) => {
   const sc = severityConfig[primary.severity];
 
   return (
-    <div className="space-y-4 animate-reveal-up">
+    <div className="space-y-6 animate-reveal-up">
       {/* Primary result card */}
-      <div className="surface-elevated rounded-2xl p-6">
+      <div className="backdrop-blur-md bg-card/40 border border-white/10 rounded-3xl p-8 shadow-xl shadow-primary/5">
         <div className="flex items-start justify-between mb-5">
           <div>
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Primary Detection</p>
@@ -85,7 +85,7 @@ const ResultsPanel = ({ results }: { results: AnalysisResult[] }) => {
       </div>
 
       {/* Recommendations */}
-      <div className="surface-elevated rounded-2xl p-6">
+      <div className="backdrop-blur-md bg-card/40 border border-white/10 rounded-3xl p-8 shadow-lg shadow-primary/5">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Recommended Actions</p>
         <div className="space-y-2.5">
           {primary.recommendations.map((rec, i) => (

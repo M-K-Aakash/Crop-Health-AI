@@ -77,8 +77,12 @@ const AnalysisSection = () => {
   };
 
   return (
-    <section id="analyze" className="py-24 lg:py-32 bg-muted/50">
-      <div className="container">
+    <section id="analyze" className="py-24 lg:py-32 relative overflow-hidden">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(120,119,198,0.05),transparent_50%)] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.05),transparent_50%)] pointer-events-none" />
+      
+      <div className="container relative z-10">
         <div className="text-center max-w-xl mx-auto mb-12">
           <p className="text-sm font-medium text-accent tracking-widest uppercase mb-3">AI Analysis</p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Analyze your crop</h2>
@@ -92,8 +96,10 @@ const AnalysisSection = () => {
             <label
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
-              className="flex flex-col items-center justify-center gap-4 border-2 border-dashed border-border rounded-2xl p-16 cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-colors"
+              className="flex flex-col items-center justify-center gap-6 border-2 border-dashed border-primary/20 rounded-3xl p-20 cursor-pointer hover:border-primary/40 hover:bg-primary/[0.03] transition-all duration-300 group relative overflow-hidden backdrop-blur-sm bg-card/30"
             >
+              {/* Animated background glow on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <Upload className="w-7 h-7 text-primary" />
               </div>
