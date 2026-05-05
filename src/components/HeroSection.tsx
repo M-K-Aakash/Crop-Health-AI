@@ -1,5 +1,6 @@
 import heroCrop from "@/assets/hero-crop.jpg";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
@@ -22,13 +23,13 @@ const HeroSection = () => {
           <p className="text-primary-foreground/75 text-lg max-w-lg leading-relaxed mb-10">
             AI-powered severity assessment using multi-spectral imaging. Upload a leaf or field image and get instant diagnostics with actionable treatment plans.
           </p>
-          <a
-            href="#analyze"
+          <Link
+            to="/analyze"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3.5 rounded-lg font-medium text-sm hover:brightness-110 active:scale-[0.97] transition-all"
           >
             Start Analysis
-            <ArrowDown className="w-4 h-4" />
-          </a>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>
